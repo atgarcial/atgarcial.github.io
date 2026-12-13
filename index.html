@@ -1,6 +1,3 @@
-Here's the full page with the new font and smaller text size. As before, paste your poem lines back in where the comment marks the spot.
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -85,9 +82,14 @@ Here's the full page with the new font and smaller text size. As before, paste y
       margin: 0;
     }
 
-    /* ---------- Figures ---------- */
+    /* ---------- Figures (original proportions, no cropping) ---------- */
     figure {
       margin: 0;
+    }
+    figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
     }
     figcaption {
       font-size: 13px;
@@ -96,9 +98,10 @@ Here's the full page with the new font and smaller text size. As before, paste y
       margin-top: 8px;
       line-height: 1.45;
     }
-    /* Top two-panel figure: same height, cropped to fit */
+    /* Top two-panel figure */
     .figures {
       display: flex;
+      align-items: flex-start;
       gap: 24px;
       flex-wrap: wrap;
       margin-bottom: 32px;
@@ -108,19 +111,8 @@ Here's the full page with the new font and smaller text size. As before, paste y
     }
     .figures img {
       width: 100%;
-      height: 220px;
-      object-fit: cover;
-      border-radius: 6px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     }
-    /* Figures at the end: original proportions, no cropping */
-    .figure-full img,
-    .figure-small img {
-      height: auto;
-      max-width: 100%;
-      border-radius: 6px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-    }
+    /* Figures at the end */
     .figure-full img {
       width: 100%;
     }
@@ -346,14 +338,11 @@ Here's the full page with the new font and smaller text size. As before, paste y
         <em>International Journal of Climatology, 43</em>(5), 2175–2199.
         <a href="https://doi.org/10.1002/joc.7969">https://doi.org/10.1002/joc.7969</a>
       </li>
-
       <li>
         García-Pérez, J., <strong>García-López, A.</strong>, Carrillo-Ovalle, L., Solares-Cortez, N., &amp; López-Bran, R. (2020).
-        Harmful algal bloom of <em>Pyrodinium bahamense</em> in December 2018 on the Pacific coast of Guatemala
-        [In Spanish].
+        Florecimiento algal nocivo por <em>Pyrodinium bahamense</em> en diciembre 2018 en la costa del Pacífico de Guatemala.
         <em>Ciencia, Tecnología y Salud, 7</em>(1).
         <a href="https://doi.org/10.36829/63CTS.v7i1.810">https://doi.org/10.36829/63CTS.v7i1.810</a>
-        <!-- Original title: Florecimiento algal nocivo por Pyrodinium bahamense en diciembre 2018 en la costa del Pacífico de Guatemala -->
       </li>
       <li>
         Negrete, C. A., Dultzin, D., Marziani, P., Esparza, D., Sulentic, J. W., del Olmo, A., Martínez-Aldama, M. L., <strong>García-López, A.</strong>, D'Onofrio, M., Bon, N., &amp; Bon, E. (2018).
@@ -364,19 +353,13 @@ Here's the full page with the new font and smaller text size. As before, paste y
     </ol>
 
     <h3>Non-refereed Publications</h3>
-    <ol class="publication-list" style="counter-reset: publication 4;">
+    <ol class="publication-list" style="counter-reset: publication 3;">
       <li>
         Tun, L., &amp; <strong>García-López, A.</strong> (2024).
         Erratic rain threatens food security in Guatemala, Central America in 2023.
         In A. Toreti, D. Tsegai, &amp; L. Rossi (Eds.), <em>World Drought Atlas</em> (Part 3: Regional perspectives).
         Publications Office of the European Union.
         <a href="https://doi.org/10.2760/3842670">https://doi.org/10.2760/3842670</a>
-      </li>
-      <li>
-        <strong>García-López, A.</strong>, Tun-Aguilar, L. R., Samayoa-López, G. A., Zúñiga-Kaufmann, K. H. A. J., &amp; González-Batres, N. C. (2023).
-        <em>Climate services capacities in Guatemala: Implementation of the National Framework for Climate Services (NFCS). Step 1</em>
-        [Report, in Spanish]. INSIVUMEH, Universidad Rafael Landívar, CIAT, &amp; IRI. 129 p.
-        <a href="https://hdl.handle.net/10568/137996">https://hdl.handle.net/10568/137996</a>
       </li>
       <li>
         Goddard, L., González-Romero, C., Muñoz, A. G., Acharya, N., …, <strong>García-López, A.</strong>, et al. (2020).
@@ -398,7 +381,7 @@ Here's the full page with the new font and smaller text size. As before, paste y
 
     <h3>Nubes</h3>
     <blockquote>
-  <p><em>No habrá una sola cosa que no sea <br/>
+<p><em>No habrá una sola cosa que no sea <br/>
 una nube. Lo son las catedrales<br/>
 de vasta piedra y biblícos cristales<br/>
 que el tiempo allanará. Lo es la Odisea,<br/>
@@ -425,4 +408,3 @@ Eres también aquello que has perdido.<br/></em></p>
   </div>
 </body>
 </html>
-```
