@@ -1,3 +1,6 @@
+Here's the full page with the new font and smaller text size. As before, paste your poem lines back in where the comment marks the spot.
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,16 +10,17 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
 
   <style>
     /* ---------- Base ---------- */
     body {
-      font-family: "EB Garamond", Georgia, serif;
-      font-size: 19px;
+      font-family: "Lato", "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
       color: #2b2b2b;
       background: #fafaf7;
-      line-height: 1.6;
+      line-height: 1.65;
       margin: 0;
     }
     .page {
@@ -34,26 +38,28 @@
 
     /* ---------- Headings ---------- */
     h1, h2, h3 {
-      font-family: "Cormorant Garamond", Georgia, serif;
+      font-family: "Lato", "Helvetica Neue", Arial, sans-serif;
       color: #1f3a4d;
     }
     h1 {
-      font-size: 2.8em;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      margin: 0 0 4px 0;
-      line-height: 1.1;
+      font-size: 2.2em;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      margin: 0 0 6px 0;
+      line-height: 1.15;
     }
     h2 {
-      font-size: 1.6em;
-      font-weight: 600;
+      font-size: 0.95em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
       border-bottom: 1px solid #ddd;
-      padding-bottom: 4px;
+      padding-bottom: 6px;
       margin: 44px 0 16px 0;
     }
     h3 {
-      font-size: 1.3em;
-      font-weight: 500;
+      font-size: 1.1em;
+      font-weight: 400;
       font-style: italic;
       margin: 28px 0 12px 0;
     }
@@ -65,7 +71,7 @@
       margin-bottom: 32px;
     }
     .position {
-      font-size: 1.1em;
+      font-size: 1.05em;
       margin: 0;
     }
     .affiliation {
@@ -74,6 +80,7 @@
     }
     .interests {
       font-style: italic;
+      font-weight: 300;
       color: #3d6b80;
       margin: 0;
     }
@@ -83,7 +90,7 @@
       margin: 0;
     }
     figcaption {
-      font-size: 15px;
+      font-size: 13px;
       font-style: italic;
       color: #666;
       margin-top: 8px;
@@ -147,7 +154,7 @@
     }
     .education-degree {
       font-size: 1.05em;
-      font-weight: 600;
+      font-weight: 700;
     }
     .education-date {
       font-size: 0.9em;
@@ -382,20 +389,7 @@
 
     <h3>Nubes</h3>
     <blockquote>
-      <p><em>No habrá una sola cosa que no sea <br/>
-una nube. Lo son las catedrales<br/>
-de vasta piedra y biblícos cristales<br/>
-que el tiempo allanará. Lo es la Odisea,<br/>
-que cambia como el mar. Algo hay distinto <br/>
-cada vez que la abrimos. El reflejo<br/>
-de tu cara ya es otro en el espejo<br/>
-y el día es un dudoso laberinto. <br/>
-Somos los que se van. La numerosa<br/>
-nube que se deshace en el poniente<br/>
-es nuestra imagen. Incesantemente <br/>
-la rosa se convierte en otra rosa.<br/>
-Eres nube, eres mar, eres olvido.<br/>
-Eres también aquello que has perdido.<br/></em></p>
+      <!-- Paste your poem lines here: your existing <p><em> ... </em></p> block -->
       <p><cite>Jorge Luis Borges (1985)</cite></p>
     </blockquote>
 
@@ -409,3 +403,4 @@ Eres también aquello que has perdido.<br/></em></p>
   </div>
 </body>
 </html>
+```
