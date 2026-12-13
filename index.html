@@ -4,9 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Alan García-López</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
   <style>
+    /* ---------- Base ---------- */
     body {
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 19px;
       color: #2b2b2b;
       background: #fafaf7;
       line-height: 1.6;
@@ -15,21 +22,50 @@
     .page {
       max-width: 760px;
       margin: 0 auto;
-      padding: 48px 24px;
+      padding: 56px 24px;
     }
+    a {
+      color: #2a5f7f;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* ---------- Headings ---------- */
+    h1, h2, h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      color: #1f3a4d;
+    }
+    h1 {
+      font-size: 2.8em;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin: 0 0 4px 0;
+      line-height: 1.1;
+    }
+    h2 {
+      font-size: 1.6em;
+      font-weight: 600;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 4px;
+      margin: 44px 0 16px 0;
+    }
+    h3 {
+      font-size: 1.3em;
+      font-weight: 500;
+      font-style: italic;
+      margin: 28px 0 12px 0;
+    }
+
+    /* ---------- Header ---------- */
     header {
       border-bottom: 1px solid #ddd;
       padding-bottom: 20px;
       margin-bottom: 32px;
     }
-    h1 {
-      font-size: 2.2em;
-      font-weight: normal;
-      margin: 0 0 6px 0;
-      color: #1f3a4d;
-    }
     .position {
-      font-size: 1.05em;
+      font-size: 1.1em;
       margin: 0;
     }
     .affiliation {
@@ -41,40 +77,139 @@
       color: #3d6b80;
       margin: 0;
     }
+
+    /* ---------- Figures ---------- */
+    figure {
+      margin: 0;
+    }
+    figcaption {
+      font-size: 15px;
+      font-style: italic;
+      color: #666;
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+    /* Top two-panel figure: same height, cropped to fit */
     .figures {
       display: flex;
       gap: 24px;
       flex-wrap: wrap;
       margin-bottom: 32px;
     }
-    figure {
-      margin: 0;
+    .figures figure {
       flex: 1 1 300px;
     }
-    figure img {
+    .figures img {
       width: 100%;
       height: 220px;
       object-fit: cover;
       border-radius: 6px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     }
-    figcaption {
-      font-size: 13px;
-      font-style: italic;
-      color: #666;
-      margin-top: 8px;
-      line-height: 1.45;
+    /* Figures at the end: original proportions, no cropping */
+    .figure-full img,
+    .figure-small img {
+      height: auto;
+      max-width: 100%;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     }
-    h2 {
-      font-size: 1.2em;
-      font-weight: normal;
-      color: #1f3a4d;
-      border-bottom: 1px solid #ddd;
-      padding-bottom: 4px;
-      margin-top: 32px;
+    .figure-full img {
+      width: 100%;
     }
+    .figure-small img {
+      width: 300px;
+    }
+    .figure-small {
+      margin-top: 24px;
+    }
+
     .contact {
       font-style: italic;
+    }
+
+    /* ---------- Education ---------- */
+    .education-section {
+      margin: 0 0 35px 0;
+    }
+    .education-entry {
+      padding: 16px 0 16px 20px;
+      margin-bottom: 8px;
+      border-left: 2px solid #d5dce3;
+    }
+    .education-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin-bottom: 4px;
+    }
+    .education-degree {
+      font-size: 1.05em;
+      font-weight: 600;
+    }
+    .education-date {
+      font-size: 0.9em;
+      color: #666;
+      white-space: nowrap;
+    }
+    .education-institution {
+      margin: 4px 0;
+      font-size: 0.97em;
+    }
+    .education-detail {
+      margin: 5px 0 0;
+      font-size: 0.92em;
+      color: #666;
+    }
+    .education-subdegree {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    @media (max-width: 600px) {
+      .education-header,
+      .education-subdegree {
+        flex-direction: column;
+        gap: 0;
+      }
+    }
+
+    /* ---------- Publications ---------- */
+    .publication-list {
+      padding-left: 40px;
+      list-style-type: none;
+    }
+    .publication-list li {
+      position: relative;
+      margin-bottom: 15px;
+      line-height: 1.5;
+      counter-increment: publication -1;
+    }
+    .publication-list li::before {
+      content: "[" counter(publication) "]";
+      position: absolute;
+      left: -40px;
+      color: #666;
+    }
+
+    /* ---------- Closing sections ---------- */
+    hr {
+      border: none;
+      border-top: 1px solid #ddd;
+      margin: 48px 0 8px 0;
+    }
+    blockquote {
+      margin: 16px 0;
+      padding: 4px 0 4px 24px;
+      border-left: 2px solid #d5dce3;
+      color: #444;
+    }
+    blockquote cite {
+      font-style: normal;
+      color: #666;
     }
   </style>
 </head>
@@ -96,7 +231,6 @@
         <img src="foto-alan-insi-final.jpg" alt="Alan at the National Weather Service of Guatemala (INSIVUMEH)">
         <figcaption>My work at the National Weather Service of Guatemala (INSIVUMEH) significantly shaped my research agenda.</figcaption>
       </figure>
-
       <figure>
         <img src="mta-totonicapan.jpg" alt="Local Technical Agroclimatic Committee meeting in Totonicapán, Guatemala">
         <figcaption>Climate services provide climate information for sector-specific applications. Here I am presenting a forecast to a Local Technical Agroclimatic Committee in Totonicapán, Guatemala, in 2022.</figcaption>
@@ -110,358 +244,145 @@
     <h2>Contact</h2>
     <p class="contact">agarcia at ldeo dot columbia dot edu</p>
 
+    <section class="education-section">
+      <h2>Education</h2>
 
+      <!-- Columbia University -->
+      <div class="education-entry">
+        <div class="education-header">
+          <span class="education-degree">PhD in Earth and Environmental Sciences</span>
+          <span class="education-date">2022–Present</span>
+        </div>
+        <p class="education-institution">
+          <a href="https://eesc.columbia.edu/">Columbia University</a> — New York, USA
+        </p>
+        <p class="education-detail">Department of Earth and Environmental Sciences (DEES)</p>
+        <p class="education-detail">Advisor: Prof. Richard Seager, Lamont-Doherty Earth Observatory</p>
+        <p class="education-detail">
+          <a href="https://eesc.columbia.edu/content/alan-andres-garcia-lopez">Personal Website @ DEES ↗</a>
+        </p>
+        <div class="education-subdegree">
+          <span>MPhil in Earth and Environmental Sciences</span>
+          <span class="education-date">2022–2026</span>
+        </div>
+        <div class="education-subdegree">
+          <span>MA in Earth and Environmental Sciences</span>
+          <span class="education-date">2022–2024</span>
+        </div>
+      </div>
 
+      <!-- University of Innsbruck and Padua -->
+      <div class="education-entry">
+        <div class="education-header">
+          <span class="education-degree">MSc in Astrophysics</span>
+          <span class="education-date">2015–2017</span>
+        </div>
+        <p class="education-institution">
+          <a href="https://www.uibk.ac.at/en/">University of Innsbruck</a> (Austria)
+          &amp;
+          <a href="https://www.unipd.it/en/">University of Padua</a> (Italy)
+        </p>
+      </div>
 
-<style>
-  .education-section {
-    max-width: 850px;
-    margin: 0 0 35px 0;
-    font-family: inherit;
-    line-height: 1.6;
-  }
+      <!-- Universidad de San Carlos de Guatemala -->
+      <div class="education-entry">
+        <div class="education-header">
+          <span class="education-degree">BA in Applied Physics</span>
+          <span class="education-date">2010–2015</span>
+        </div>
+        <p class="education-institution">
+          <a href="https://www.usac.edu.gt">Universidad de San Carlos de Guatemala</a> — Guatemala
+        </p>
+      </div>
+    </section>
 
-  .education-entry {
-    padding: 16px 0 16px 20px;
-    margin-bottom: 8px;
-    border-left: 2px solid #d5dce3;
-  }
+    <h2>Research Interests</h2>
+    <ul>
+      <li>Atmospheric science and tropical meteorology</li>
+      <li>Subseasonal-to-Seasonal (S2S) forecasts</li>
+      <li>El Niño-Southern Oscillation (ENSO) teleconnections and impacts</li>
+      <li>Regional climate: Central America and the Caribbean</li>
+      <li>Precipitation forecasts for agriculture</li>
+    </ul>
 
-  .education-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 8px 20px;
-    margin-bottom: 4px;
-  }
-
-  .education-degree {
-    font-size: 1.05em;
-    font-weight: 600;
-    color: inherit;
-  }
-
-  .education-date {
-    font-size: 0.9em;
-    color: #666;
-    white-space: nowrap;
-  }
-
-  .education-institution {
-    margin: 4px 0;
-    font-size: 0.97em;
-  }
-
-  .education-detail {
-    margin: 5px 0 0;
-    font-size: 0.92em;
-    color: #666;
-  }
-
-  .education-section a {
-    color: #1769aa;
-    text-decoration: none;
-  }
-
-  .education-section a:hover {
-    text-decoration: underline;
-  }
-
-  .education-subdegree {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: 10px;
-  }
-
-  @media (max-width: 600px) {
-    .education-header,
-    .education-subdegree {
-      flex-direction: column;
-      gap: 0;
-    }
-  }
-</style>
-
-<section class="education-section">
-
-  <h2>Education</h2>
-
-  <!-- Columbia University -->
-  <div class="education-entry">
-
-    <div class="education-header">
-      <span class="education-degree">
-        PhD in Earth and Environmental Sciences
-      </span>
-      <span class="education-date">2022–Present</span>
-    </div>
-
-    <p class="education-institution">
-      <a href="https://eesc.columbia.edu/">
-        Columbia University
-      </a>
-      — New York, USA
+    <h2>Online</h2>
+    <p>
+      GitHub: <a href="https://github.com/atgarcial">https://github.com/atgarcial</a><br>
+      LinkedIn: <a href="https://www.linkedin.com/in/aagarcial/">https://www.linkedin.com/in/aagarcial/</a>
     </p>
 
-    <p class="education-detail">
-      Department of Earth and Environmental Sciences (DEES)
-    </p>
+    <h2>Publications</h2>
 
-    <p class="education-detail">
-      Advisor: Prof. Richard Seager,
-      Lamont-Doherty Earth Observatory
-    </p>
+    <h3>Peer-Refereed Publications</h3>
+    <ol class="publication-list" style="counter-reset: publication 7;">
+      <li>
+        <strong>García-López, A.</strong>, Muñoz, A. G., Seager, R., &amp; Miller, R. L. (2026).
+        Rainy season onset in Central America and the influence of the ENSO decaying phase.
+        <em>Journal of Climate</em>.
+        <a href="https://doi.org/10.1175/JCLI-D-25-0706.1" target="_blank">https://doi.org/10.1175/JCLI-D-25-0706.1</a>
+      </li>
+      <li>
+        Kowal, K., Slater, L., Li, S., Kelder, T., Hall, K., Moulds, S., <strong>García-López, A.</strong>, &amp; Birkel, C. (2024).
+        Process-informed subsampling improves subseasonal rainfall forecasts in Central America.
+        <em>Geophysical Research Letters, 51</em>(1), e2023GL105891.
+        <a href="https://doi.org/10.1029/2023GL105891">https://doi.org/10.1029/2023GL105891</a>
+      </li>
+      <li>
+        Jupin, J., <strong>García-López, A.</strong>, Briceño-Zuluaga, F., Sifeddine, A., Ruiz-Fernández, A., Sanchez-Cabeza, J.-A., &amp; Cardoso-Mohedano, J. (2024).
+        Precipitation homogenization and trends in the Usumacinta River Basin (Mexico-Guatemala) over the period 1959–2018.
+        <em>International Journal of Climatology, 44</em>(1), 108–125.
+        <a href="https://doi.org/10.1002/joc.8318">https://doi.org/10.1002/joc.8318</a>
+      </li>
+      <li>
+        Kowal, K., Slater, L., <strong>García-López, A.</strong>, &amp; Van Loon, A. (2023).
+        A comparison of seasonal rainfall forecasts over Central America using dynamic and hybrid approaches from Copernicus Climate Change Service seasonal forecasting system and the North American Multimodel Ensemble.
+        <em>International Journal of Climatology, 43</em>(5), 2175–2199.
+        <a href="https://doi.org/10.1002/joc.7969">https://doi.org/10.1002/joc.7969</a>
+      </li>
+      <li>
+        García-Pérez, J., <strong>García-López, A.</strong>, Carrillo-Ovalle, L., Solares-Cortez, N., &amp; López-Bran, R. (2020).
+        Florecimiento algal nocivo por <em>Pyrodinium bahamense</em> en diciembre 2018 en la costa del Pacífico de Guatemala.
+        <em>Ciencia, Tecnología y Salud, 7</em>(1).
+        <a href="https://doi.org/10.36829/63CTS.v7i1.810">https://doi.org/10.36829/63CTS.v7i1.810</a>
+      </li>
+      <li>
+        Negrete, C. A., Dultzin, D., Marziani, P., Esparza, D., Sulentic, J. W., del Olmo, A., Martínez-Aldama, M. L., <strong>García-López, A.</strong>, D'Onofrio, M., Bon, N., &amp; Bon, E. (2018).
+        Highly accreting quasars: The SDSS low-redshift catalog.
+        <em>Astronomy &amp; Astrophysics, 620</em>, A118.
+        <a href="https://doi.org/10.1051/0004-6361/201833285">https://doi.org/10.1051/0004-6361/201833285</a>
+      </li>
+    </ol>
 
-    <p class="education-detail">
-      <a href="https://eesc.columbia.edu/content/alan-andres-garcia-lopez">
-        Personal Website @ DEES ↗
-      </a>
-    </p>
+    <h3>Non-refereed Publications</h3>
+    <ol class="publication-list" style="counter-reset: publication 3;">
+      <li>
+        Tun, L., &amp; <strong>García-López, A.</strong> (2024).
+        Erratic rain threatens food security in Guatemala, Central America in 2023.
+        In A. Toreti, D. Tsegai, &amp; L. Rossi (Eds.), <em>World Drought Atlas</em> (Part 3: Regional perspectives).
+        Publications Office of the European Union.
+        <a href="https://doi.org/10.2760/3842670">https://doi.org/10.2760/3842670</a>
+      </li>
+      <li>
+        Goddard, L., González-Romero, C., Muñoz, A. G., Acharya, N., …, <strong>García-López, A.</strong>, et al. (2020).
+        Climate services ecosystems in times of COVID-19.
+        <em>WMO Bulletin, 69</em>(2), 39–46.
+        <a href="https://hdl.handle.net/10568/111389">https://hdl.handle.net/10568/111389</a>
+      </li>
+    </ol>
 
-    <div class="education-subdegree">
-      <span>MPhil in Earth and Environmental Sciences</span>
-      <span class="education-date">2022–2026</span>
-    </div>
+    <hr>
 
-    <div class="education-subdegree">
-      <span>MA in Earth and Environmental Sciences</span>
-      <span class="education-date">2022–2024</span>
-    </div>
+    <h3>Research As Art</h3>
+    <figure class="figure-full">
+      <img src="agarcia_research_art_2025.png" alt="Winner entry of the 2025 Research as Art contest at LDEO, Columbia University.">
+      <figcaption>Experiencing the rain. Winner entry of the 2025 Research as Art contest at Lamont-Doherty Earth Observatory, Columbia University (USA).</figcaption>
+    </figure>
 
-  </div>
+    <hr>
 
-  <!-- University of Innsbruck and Padua -->
-  <div class="education-entry">
-
-    <div class="education-header">
-      <span class="education-degree">
-        MSc in Astrophysics
-      </span>
-      <span class="education-date">2015–2017</span>
-    </div>
-
-    <p class="education-institution">
-      <a href="https://www.uibk.ac.at/en/">
-        University of Innsbruck
-      </a>
-      (Austria)
-      &amp;
-      <a href="https://www.unipd.it/en/">
-        University of Padua
-      </a>
-      (Italy)
-    </p>
-
-  </div>
-
-  <!-- Universidad de San Carlos de Guatemala -->
-  <div class="education-entry">
-
-    <div class="education-header">
-      <span class="education-degree">
-        BA in Applied Physics
-      </span>
-      <span class="education-date">2010–2015</span>
-    </div>
-
-    <p class="education-institution">
-      <a href="https://www.usac.edu.gt">
-        Universidad de San Carlos de Guatemala
-      </a>
-      — Guatemala
-    </p>
-
-  </div>
-
-</section>
-
-
-<br>  
-<h2>Research Interests</h2>
-
-<ul>
-<li>Atmospheric science and tropical meteorology</li>
-<li>Subseasonal-to-Seasonal (S2S) forecasts</li>
-<li>El Niño-Southern Oscillation (ENSO) teleconnections and impacts</li>
-<li>Regional climate: Central America and the Caribbean</li>
-<li>Precipitation forecasts for agriculture</li>
-</ul>
-
-<br>
-<h2>Online</h2>
-
-<p>Github: <a href="https://github.com/atgarcial">https://github.com/atgarcial</a> <br>
-Linkedin: <a href="https://www.linkedin.com/in/aagarcial/">https://www.linkedin.com/in/aagarcial/</a> <br>
-
-
-<br>
-<h2>Publications</h2>
-
-  
-<style>
-  .publication-list {
-    padding-left: 40px;
-    list-style-type: none;
-    counter-reset: publication;
-  }
-
-  .publication-list li {
-    position: relative;
-    margin-bottom: 15px;
-    line-height: 1.5;
-    counter-increment: publication -1;
-  }
-
-  .publication-list li::before {
-    content: "[" counter(publication) "]";
-    position: absolute;
-    left: -40px;
-  }
-
-  .publication-list a {
-    color: #0066cc;
-    text-decoration: none;
-  }
-
-  .publication-list a:hover {
-    text-decoration: underline;
-  }
-</style>
-
-<h3>Peer-Refereed Publications</h3>
-
-<ol class="publication-list" style="counter-reset: publication 7;">
-
-
-<li>
-  <strong>García-López, A.</strong>, Muñoz, A. G., Seager, R.,
-  &amp; Miller, R. L. (2026).
-  Rainy season onset in Central America and the influence of
-  the ENSO decaying phase.
-  <em>Journal of Climate</em>.
-  <a href="https://doi.org/10.1175/JCLI-D-25-0706.1"
-     target="_blank">
-    https://doi.org/10.1175/JCLI-D-25-0706.1
-  </a>
-</li>
-
-
-  <li>
-    Kowal, K., Slater, L., Li, S., Kelder, T., Hall, K.,
-    Moulds, S., <strong>García-López, A.</strong>,
-    &amp; Birkel, C. (2024).
-    Process-informed subsampling improves subseasonal rainfall
-    forecasts in Central America.
-    <em>Geophysical Research Letters, 51</em>(1), e2023GL105891.
-    <a href="https://doi.org/10.1029/2023GL105891">
-      https://doi.org/10.1029/2023GL105891
-    </a>
-  </li>
-
-  <li>
-    Jupin, J., <strong>García-López, A.</strong>,
-    Briceño-Zuluaga, F., Sifeddine, A., Ruiz-Fernández, A.,
-    Sanchez-Cabeza, J.-A., &amp; Cardoso-Mohedano, J. (2024).
-    Precipitation homogenization and trends in the Usumacinta
-    River Basin (Mexico-Guatemala) over the period 1959–2018.
-    <em>International Journal of Climatology, 44</em>(1), 108–125.
-    <a href="https://doi.org/10.1002/joc.8318">
-      https://doi.org/10.1002/joc.8318
-    </a>
-  </li>
-
-  <li>
-    Kowal, K., Slater, L., <strong>García-López, A.</strong>,
-    &amp; Van Loon, A. (2023).
-    A comparison of seasonal rainfall forecasts over Central
-    America using dynamic and hybrid approaches from Copernicus
-    Climate Change Service seasonal forecasting system and
-    the North American Multimodel Ensemble.
-    <em>International Journal of Climatology, 43</em>(5), 2175–2199.
-    <a href="https://doi.org/10.1002/joc.7969">
-      https://doi.org/10.1002/joc.7969
-    </a>
-  </li>
-
-  <li>
-    García-Pérez, J., <strong>García-López, A.</strong>,
-    Carrillo-Ovalle, L., Solares-Cortez, N.,
-    &amp; López-Bran, R. (2020).
-    Florecimiento algal nocivo por <em>Pyrodinium bahamense</em>
-    en diciembre 2018 en la costa del Pacífico de Guatemala.
-    <em>Ciencia, Tecnología y Salud, 7</em>(1).
-    <a href="https://doi.org/10.36829/63CTS.v7i1.810">
-      https://doi.org/10.36829/63CTS.v7i1.810
-    </a>
-  </li>
-
-  <li>
-    Negrete, C. A., Dultzin, D., Marziani, P., Esparza, D.,
-    Sulentic, J. W., del Olmo, A., Martínez-Aldama, M. L.,
-    <strong>García-López, A.</strong>, D'Onofrio, M.,
-    Bon, N., &amp; Bon, E. (2018).
-    Highly accreting quasars: The SDSS low-redshift catalog.
-    <em>Astronomy &amp; Astrophysics, 620</em>, A118.
-    <a href="https://doi.org/10.1051/0004-6361/201833285">
-      https://doi.org/10.1051/0004-6361/201833285
-    </a>
-  </li>
-
-</ol>
-
-
-<h3>Non-refereed Publications</h3>
-
-<ol class="publication-list" style="counter-reset: publication 3;">
-
-  <li>
-    Tun, L., &amp; <strong>García-López, A.</strong> (2024).
-    Erratic rain threatens food security in Guatemala,
-    Central America in 2023.
-    In A. Toreti, D. Tsegai, &amp; L. Rossi (Eds.),
-    <em>World Drought Atlas</em> (Part 3: Regional perspectives).
-    Publications Office of the European Union.
-    <a href="https://doi.org/10.2760/3842670">
-      https://doi.org/10.2760/3842670
-    </a>
-  </li>
-
-  <li>
-    Goddard, L., González-Romero, C., Muñoz, A. G.,
-    Acharya, N., …, <strong>García-López, A.</strong>,
-    et al. (2020).
-    Climate services ecosystems in times of COVID-19.
-    <em>WMO Bulletin, 69</em>(2), 39–46.
-    <a href="https://hdl.handle.net/10568/111389">
-      https://hdl.handle.net/10568/111389
-    </a>
-  </li>
-
-</ol>
-
-
-<br>
-<br>
-
-<hr>
-
-<h3><em>Research As Art </em></h3>
-
-
-<figure>
-  <img src="agarcia_research_art_2025.png" alt="Winner entry of the 2025 Research as Art contest at LDEO, Columbia University." width="800"/> </p>
-  <figcaption><span style="font-size: 13px;"><em>Experiencing the rain. Winner entry of the 2025 Research as Art contest at Lamont-Doherty Earth Observatory, Columbia University (USA).</em></span></figcaption>
-</figure>
-
-
-<hr>
-
-<h3><em>Nubes</em></h3>
-
-<blockquote>
-  <p><em>No habrá una sola cosa que no sea <br/>
+    <h3>Nubes</h3>
+    <blockquote>
+      <p><em>No habrá una sola cosa que no sea <br/>
 una nube. Lo son las catedrales<br/>
 de vasta piedra y biblícos cristales<br/>
 que el tiempo allanará. Lo es la Odisea,<br/>
@@ -475,19 +396,16 @@ es nuestra imagen. Incesantemente <br/>
 la rosa se convierte en otra rosa.<br/>
 Eres nube, eres mar, eres olvido.<br/>
 Eres también aquello que has perdido.<br/></em></p>
+      <p><cite>Jorge Luis Borges (1985)</cite></p>
+    </blockquote>
 
-<p><cite> Jorge Luis Borges (1985) </cite></p>
+    <figure class="figure-small">
+      <img src="photo-desert.jpg" alt="Tucson, Arizona from Tumamoc Hill. Some rainy clouds in the back.">
+      <figcaption>Tucson, Arizona from Tumamoc Hill.<br>
+        Some rainy clouds in the back,<br>
+        giving water to the desert plants.</figcaption>
+    </figure>
 
-
-</blockquote>
-
-<figure>
-  <img src="photo-desert.jpg" alt="Tucson, Arizona from Tumamoc Hill. Some rainy clouds in the back." width="300"/> </p>
-  <figcaption><em><span style="font-size: 13px;">Tucson, Arizona from Tumamoc Hill. <br>
-  Some rainy clouds in the back, <br>
-  giving water to the desert plants.</em></span></p></figcaption>
-</figure>
-    
-      </div>
+  </div>
 </body>
 </html>
